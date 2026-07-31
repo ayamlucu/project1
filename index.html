@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toraja - Negeri di Atas Awan</title>
+
+<!-- Favicon Segi Lima Merah persis seperti Screenshot -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,0 100,38 82,100 18,100 0,38' fill='%238b1a1a'/%3E%3Ctext x='50' y='72' font-size='50' text-anchor='middle' fill='%23e8b84b'%3E🏛%3C/text%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --toraja-dark:    #1a0e05;
+    --toraja-brown:   #3d1f0a;
+    --toraja-red:     #8b1a1a;
+    --toraja-gold:    #c8922a;
+    --toraja-amber:   #e8b84b;
+    --toraja-cream:   #f5ead8;
+    --toraja-black:   #0d0905;
+    --toraja-tan:     #c4a882;
+    --toraja-light:   #fdf6ec;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  html { scroll-behavior: smooth; }
+
+  body { font-family: 'Crimson Pro', Georgia, serif; background: var(--toraja-light); color: var(--toraja-dark); overflow-x: hidden; }
+
+  .toraja-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z' fill='none' stroke='%23c8922a22' stroke-width='1'/%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z' fill='none' stroke='%23c8922a18' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='4' fill='%23c8922a15'/%3E%3C/svg%3E");
+  }
+
+  /* NAVBAR */
+  nav { position: fixed; top: 0; width: 100%; z-index: 100; background: var(--toraja-dark); border-bottom: 2px solid var(--toraja-gold); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 64px; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900; color: var(--toraja-amber); letter-spacing: 3px; text-decoration: none; }
+  .nav-logo-icon { width: 38px; height: 38px; background: var(--toraja-red); clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { display: flex; align-items: center; gap: 6px; font-family: 'Cinzel', serif; font-size: 0.78rem; letter-spacing: 2px; color: var(--toraja-tan); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a .nav-icon { font-size: 1rem; }
+  .nav-links a:hover, .nav-links a.active { color: var(--toraja-amber); }
+  .nav-links a.active { border-bottom: 1px solid var(--toraja-amber); padding-bottom: 4px; }
+  .nav-links a.disabled { color: #5a4030; pointer-events: none; }
+  .nav-search { display: flex; }
+  .nav-search input { padding: 6px 12px; background: #2a1508; border: 1px solid var(--toraja-gold); border-right: none; color: var(--toraja-cream); font-family: 'Crimson Pro', serif; font-size: 0.9rem; outline: none; width: 180px; }
+  .nav-search input::placeholder { color: #7a5a3a; }
+  .nav-search button { padding: 6px 16px; background: var(--toraja-red); border: 1px solid var(--toraja-gold); color: var(--toraja-cream); font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 1px; cursor: pointer; transition: background 0.2s; }
+  .nav-search button:hover { background: var(--toraja-gold); color: var(--toraja-dark); }
+
+  /* HERO */
+  .hero { min-height: 100vh; background: var(--toraja-dark); position: relative; overflow: hidden; display: flex; align-items: center; padding-top: 64px; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 70% 50%, #3d1205 0%, transparent 70%), radial-gradient(ellipse 60% 80% at 20% 80%, #8b1a1a22 0%, transparent 60%); }
+  .hero-pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, transparent, transparent 30px, #c8922a08 30px, #c8922a08 31px), repeating-linear-gradient(-45deg, transparent, transparent 30px, #c8922a08 30px, #c8922a08 31px); }
+  .hero-content { position: relative; z-index: 2; padding: 0 5vw; max-width: 600px; }
+  .hero-tag { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 4px; color: var(--toraja-gold); text-transform: uppercase; border-left: 3px solid var(--toraja-red); padding-left: 12px; margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cinzel', serif; font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 900; color: var(--toraja-cream); line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 2px 30px #0008; }
+  .hero-title span { color: var(--toraja-amber); }
+  .hero-desc { font-size: 1.15rem; line-height: 1.7; color: var(--toraja-tan); margin-bottom: 2.5rem; font-style: italic; max-width: 480px; }
+  .ornament { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+  .ornament-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--toraja-gold), transparent); }
+  .ornament-diamond { width: 8px; height: 8px; background: var(--toraja-gold); transform: rotate(45deg); }
+
+  .btn-primary { display: inline-block; padding: 14px 36px; background: var(--toraja-red); border: 1px solid var(--toraja-gold); color: var(--toraja-cream); font-family: 'Cinzel', serif; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.3s; clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%); position: relative; overflow: hidden; }
+  .btn-primary::after { content: ''; position: absolute; inset: 0; background: var(--toraja-gold); transform: translateX(-100%); transition: transform 0.3s; z-index: 0; }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover { color: var(--toraja-dark); border-color: transparent; }
+
+  /* NEWSLETTER */
+  .newsletter { background: var(--toraja-cream); padding: 5rem 5vw; text-align: center; position: relative; border-top: 3px solid var(--toraja-gold); border-bottom: 3px solid var(--toraja-gold); }
+  .newsletter::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, #c8922a0a 40px, #c8922a0a 41px), repeating-linear-gradient(90deg, transparent, transparent 40px, #c8922a0a 40px, #c8922a0a 41px); }
+  .section-tag { font-family: 'Cinzel', serif; font-size: 0.68rem; letter-spacing: 4px; color: var(--toraja-red); text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
+  .section-title { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; color: var(--toraja-dark); margin-bottom: 1rem; }
+  .section-sub { font-size: 1.1rem; color: #5a3a1a; margin-bottom: 2.5rem; font-style: italic; }
+  .newsletter-form { display: flex; max-width: 520px; margin: 0 auto 1rem; position: relative; z-index: 1; }
+  .newsletter-form input { flex: 1; padding: 14px 18px; background: white; border: 1px solid var(--toraja-gold); border-right: none; color: var(--toraja-dark); font-family: 'Crimson Pro', serif; font-size: 1rem; outline: none; }
+  .newsletter-form input::placeholder { color: #b09070; }
+  .newsletter-form button { padding: 14px 28px; background: var(--toraja-red); border: 1px solid var(--toraja-gold); color: var(--toraja-cream); font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 1.5px; cursor: pointer; text-transform: uppercase; transition: all 0.2s; white-space: nowrap; }
+  .newsletter-form button:hover { background: var(--toraja-gold); color: var(--toraja-dark); }
+  .newsletter-note { font-size: 0.9rem; color: #7a5030; font-style: italic; position: relative; z-index: 1; }
+  .newsletter-note strong { color: var(--toraja-red); }
+
+  /* DESTINATIONS */
+  .destinations { padding: 5rem 5vw; background: var(--toraja-dark); }
+  .destinations-header { text-align: center; margin-bottom: 4rem; }
+  .destinations-header .section-title { color: var(--toraja-cream); }
+  .destinations-header .section-sub { color: var(--toraja-tan); }
+  .dest-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .dest-card { background: var(--toraja-brown); border: 1px solid #3d2510; padding: 1.8rem 1.5rem; position: relative; transition: transform 0.3s, border-color 0.3s; }
+  .dest-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--toraja-red); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+  .dest-card:hover { transform: translateY(-4px); border-color: var(--toraja-gold); }
+  .dest-card:hover::before { transform: scaleX(1); }
+  .dest-card.popular { border-color: var(--toraja-gold); background: linear-gradient(135deg, #3d1f0a, #5a2510); }
+  .popular-badge { position: absolute; top: -1px; left: -1px; right: -1px; background: var(--toraja-red); padding: 6px 16px; font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 3px; color: var(--toraja-cream); text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+  .popular-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--toraja-amber); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+  .dest-card-body { margin-top: 1rem; }
+  .dest-card.popular .dest-card-body { margin-top: 2.5rem; }
+  .dest-name { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--toraja-amber); margin-bottom: 0.5rem; }
+  .dest-desc { font-size: 0.95rem; color: var(--toraja-tan); margin-bottom: 1rem; line-height: 1.5; }
+  .dest-tag { display: inline-block; padding: 3px 12px; font-family: 'Cinzel', serif; font-size: 0.62rem; letter-spacing: 1.5px; border: 1px solid; margin-bottom: 0.8rem; }
+  .tag-budaya { border-color: var(--toraja-gold); color: var(--toraja-gold); }
+  .tag-ritual { border-color: #aa5050; color: #aa5050; }
+  .tag-alam   { border-color: #4a9ab0; color: #4a9ab0; }
+  .dest-rating { font-size: 0.85rem; color: var(--toraja-amber); margin-bottom: 0.8rem; }
+  .dest-btn { display: inline-block; padding: 7px 18px; border: 1px solid var(--toraja-gold); color: var(--toraja-amber); font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 1.5px; text-decoration: none; transition: all 0.2s; cursor: pointer; background: transparent; }
+  .dest-btn:hover { background: var(--toraja-gold); color: var(--toraja-dark); }
+  .facilities { margin-top: 1.2rem; }
+  .facilities-title { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 2px; color: #7a5a3a; text-transform: uppercase; margin-bottom: 0.6rem; }
+  .facility-item { font-size: 0.85rem; color: var(--toraja-tan); display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .fac-ok { color: #5aa05a; }
+  .fac-no { color: var(--toraja-red); }
+  .fac-q { width: 14px; height: 14px; border-radius: 50%; border: 1px solid #5a4030; color: #5a4030; font-size: 0.65rem; display: inline-flex; align-items: center; justify-content: center; cursor: help; }
+
+  /* CTA BANNER */
+  .cta-wrap { padding: 0 5vw; margin-bottom: 4rem; }
+  .cta-banner { background: var(--toraja-brown); border: 1px solid var(--toraja-gold); padding: 3.5rem 4rem; display: flex; align-items: center; justify-content: space-between; position: relative; overflow: hidden; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 20px, #c8922a08 20px, #c8922a08 21px); }
+  .cta-text { position: relative; z-index: 1; }
+  .cta-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--toraja-cream); margin-bottom: 0.8rem; }
+  .cta-desc { font-size: 1rem; color: var(--toraja-tan); max-width: 560px; line-height: 1.6; margin-bottom: 1.5rem; }
+  .cta-icon { font-size: 5rem; position: relative; z-index: 1; filter: drop-shadow(0 0 20px #c8922a44); }
+
+  /* FEATURES */
+  .features { padding: 5rem 5vw; background: var(--toraja-light); }
+  .feature-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 4rem; }
+  .feature-row.reverse { direction: rtl; }
+  .feature-row.reverse > * { direction: ltr; }
+  .feature-image { background: var(--toraja-brown); border: 2px solid var(--toraja-gold); aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; overflow: hidden; }
+  .feature-image::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 15px, #c8922a10 15px, #c8922a10 16px); }
+  .feature-tag { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 3px; color: var(--toraja-red); text-transform: uppercase; margin-bottom: 0.8rem; }
+  .feature-title { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700; color: var(--toraja-dark); margin-bottom: 1rem; line-height: 1.3; }
+  .feature-desc { font-size: 1.05rem; color: #5a3a1a; line-height: 1.7; }
+
+  /* TESTIMONIAL */
+  .testimonial { background: var(--toraja-dark); padding: 5rem 5vw; }
+  .testimonial-inner { max-width: 800px; margin: 0 auto; }
+  .quote-marks { font-family: 'Cinzel', serif; font-size: 4rem; color: var(--toraja-red); line-height: 1; margin-bottom: -1rem; }
+  .testimonial-text { font-size: 1.2rem; font-style: italic; color: var(--toraja-cream); line-height: 1.8; margin-bottom: 2rem; }
+  .testimonial-author { display: flex; align-items: center; gap: 1.5rem; }
+  .author-avatar { width: 70px; height: 70px; border: 2px solid var(--toraja-gold); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; background: var(--toraja-brown); }
+  .author-name { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; color: var(--toraja-amber); }
+  .author-role { font-size: 0.9rem; color: var(--toraja-tan); font-style: italic; }
+  .testimonial-cta { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #3d2510; }
+
+  /* STATS */
+  .stats { background: var(--toraja-brown); border-top: 2px solid var(--toraja-gold); border-bottom: 2px solid var(--toraja-gold); padding: 3rem 5vw; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .stat-item { padding: 1rem; }
+  .stat-item:not(:last-child) { border-right: 1px solid #5a3a1a; }
+  .stat-num { font-family: 'Cinzel', serif; font-size: 1.8rem; font-weight: 900; color: var(--toraja-amber); display: block; }
+  .stat-label { font-size: 0.85rem; color: var(--toraja-tan); }
+
+  /* FAQ */
+  .faq { padding: 5rem 5vw; background: var(--toraja-light); }
+  .faq-title { font-family: 'Cinzel', serif; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: var(--toraja-dark); text-align: center; margin-bottom: 3rem; }
+  .faq-list { max-width: 780px; margin: 0 auto; }
+  .faq-item { border: 1px solid var(--toraja-tan); margin-bottom: 0.5rem; transition: border-color 0.2s; }
+  .faq-item.open { border-color: var(--toraja-gold); }
+  .faq-q { width: 100%; padding: 1.1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; background: transparent; border: none; cursor: pointer; font-family: 'Crimson Pro', serif; font-size: 1.05rem; color: var(--toraja-dark); text-align: left; }
+  .faq-q:hover { background: #f0e8d8; }
+  .faq-chevron { font-size: 0.8rem; color: var(--toraja-gold); transition: transform 0.3s; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  .faq-a { display: none; padding: 0 1.5rem 1.2rem; font-size: 0.95rem; color: #5a3a1a; line-height: 1.7; font-style: italic; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* FOOTER */
+  footer { background: var(--toraja-black); border-top: 3px solid var(--toraja-gold); padding: 4rem 5vw 2rem; color: var(--toraja-tan); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1.2fr 1.2fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 900; color: var(--toraja-amber); margin-bottom: 1rem; }
+  .footer-logo-icon { width: 34px; height: 34px; background: var(--toraja-red); clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .footer-desc { font-size: 0.9rem; line-height: 1.6; margin-bottom: 0.8rem; }
+  .footer-contact { font-size: 0.85rem; font-style: italic; margin-bottom: 0.3rem; }
+  .footer-socials { display: flex; gap: 10px; margin-top: 1rem; }
+  .social-btn { width: 32px; height: 32px; border: 1px solid #3d2510; background: var(--toraja-brown); display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; transition: border-color 0.2s; }
+  .social-btn:hover { border-color: var(--toraja-gold); }
+  .footer-col-title { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 3px; color: var(--toraja-red); text-transform: uppercase; margin-bottom: 1rem; padding-bottom: 6px; border-bottom: 1px solid #3d2510; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 5px; }
+  .footer-links a { font-size: 0.88rem; color: var(--toraja-tan); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--toraja-amber); }
+  .footer-bottom { border-top: 1px solid #2a1508; padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.8rem; }
+  .footer-credit { font-size: 0.8rem; color: var(--toraja-red); }
+
+  .Rambu-Solo {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--toraja-gold);
+    box-shadow: 0 0 25px rgba(200, 146, 42, 0.4);
+    display: block;
+  }
+
+  .cta-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: none;
+  }
+
+  .foto-feature, .feature-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-photo {
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
+    width: 45%;
+    max-width: 500px;
+    border: 5px solid var(--toraja-gold);
+    box-shadow: 0 0 30px rgba(200, 146, 42, 0.3);
+    object-fit: cover;
+    z-index: 1;
+  }
+
+  /* ANIMASI SCROLL & MODAL POP-UP STYLES */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+  .delay-4 { transition-delay: 0.4s; }
+
+  /* Style Pop-Up Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 9, 5, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    padding: 1rem;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .modal-container {
+    background: var(--toraja-brown);
+    border: 2px solid var(--toraja-gold);
+    width: 100%;
+    max-width: 600px;
+    color: var(--toraja-cream);
+    position: relative;
+    transform: scale(0.8) translateY(20px);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    overflow: hidden;
+  }
+
+  .modal-overlay.active .modal-container {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: var(--toraja-red);
+    color: var(--toraja-cream);
+    border: 1px solid var(--toraja-gold);
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
+  }
+
+  .modal-close:hover {
+    background: var(--toraja-gold);
+    color: var(--toraja-dark);
+  }
+
+  .modal-body {
+    padding: 2.5rem 2rem 2rem;
+  }
+
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    color: var(--toraja-amber);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal-tag {
+    display: inline-block;
+    padding: 2px 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    border: 1px solid var(--toraja-gold);
+    color: var(--toraja-gold);
+    margin-bottom: 1rem;
+  }
+
+  .modal-desc {
+    font-size: 1.05rem;
+    color: var(--toraja-tan);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-info-list {
+    list-style: none;
+    border-top: 1px solid #5a3a1a;
+    padding-top: 1rem;
+  }
+
+  .modal-info-list li {
+    font-size: 0.95rem;
+    color: var(--toraja-cream);
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .modal-info-list strong {
+    color: var(--toraja-amber);
+  }
+
+  /* BUTTON TOGGLE AUTO SCROLL */
+  .scroll-toggle-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 99;
+  }
+  
+  .scroll-toggle-btn {
+    width: 50px;
+    height: 50px;
+    background: var(--toraja-brown);
+    border: 2px solid var(--toraja-gold);
+    color: var(--toraja-amber);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+  }
+
+  .scroll-toggle-btn:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body id="top">
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#top">
+    <div class="nav-logo-icon">🏛</div>
+    TORAJA
+  </a>
+  <div class="nav-links">
+    <a href="#top" class="active"><span class="nav-icon">🏠</span> Home</a>
+    <a href="#destinasi-sec"><span class="nav-icon">🗺️</span> Destinasi</a>
+    <a href="#features-sec"><span class="nav-icon">🎭</span> Budaya ▾</a>
+    <a href="#" class="disabled"><span class="nav-icon">📍</span> Peta</a>
+  </div>
+  <div class="nav-search">
+    <input type="text" placeholder="Cari destinasi...">
+    <button>Search</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <img src="images/rumah toraja.jpeg" class="hero-photo reveal delay-2"> 
+
+  <div class="hero-content reveal">
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-diamond"></div></div>
+    <div class="hero-tag">Negeri di Atas Awan — Sulawesi Selatan</div>
+    <h1 class="hero-title">Jelajahi Keagungan<br><span>Tanah Toraja.</span></h1>
+    <p class="hero-desc">Tanah leluhur yang penuh mistis dan keindahan. Dari Tongkonan yang megah hingga upacara Rambu Solo' yang sakral, Toraja menyimpan warisan budaya yang tak tertandingi di dunia.</p>
+    <a href="#destinasi-sec" class="btn-primary"><span>Mulai Jelajah</span></a>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter toraja-pattern reveal">
+  <span class="section-tag">Toraja Update</span>
+  <h2 class="section-title">Dapatkan Info Wisata Terbaru</h2>
+  <p class="section-sub">Daftarkan email kamu dan dapatkan rekomendasi wisata, budaya, dan festival terbaik di Tana Toraja</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Masukkan email kamu...">
+    <button>Daftar Sekarang</button>
+  </div>
+  <p class="newsletter-note">Sudah bergabung: <strong>Pak Rante</strong>, <strong>Bu Sanda</strong>, dan ribuan penjelajah Toraja lainnya!</p>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations" id="destinasi-sec">
+  <div class="destinations-header reveal">
+    <span class="section-tag" style="color:var(--toraja-amber)">Destinasi Pilihan</span>
+    <h2 class="section-title">Tempat Wisata Populer di Tana Toraja</h2>
+    <p class="section-sub">Temukan pengalaman tak terlupakan di berbagai destinasi ikonik Tana Toraja yang memukau</p>
+  </div>
+  <div class="dest-grid">
+
+    <div class="dest-card reveal delay-1">
+      <div class="dest-card-body">
+        <div class="dest-name">Ke'te Kesu</div>
+        <p class="dest-desc">Desa adat Tongkonan tertua dan paling ikonik di Tana Toraja</p>
+        <span class="dest-tag tag-budaya">Budaya</span><br>
+        <div class="dest-rating">★ Wajib Dikunjungi</div>
+        <button class="dest-btn" onclick="openModal('Ke\'te Kesu', 'Desa adat Tongkonan tertua yang menyajikan kompleksitasarsitektur kuno, tempat peninggalan megasintetis, serta pemakaman gantung leluhur Toraja.', 'Budaya', 'Rp 20.000', '08:00 - 18:00 WITA')">Selengkapnya</button>
+        <div class="facilities">
+          <div class="facilities-title">Fasilitas</div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Pemandu Wisata <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Area Parkir <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-no">✗</span> Akses Difabel <span class="fac-q">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal delay-2">
+      <div class="dest-card-body">
+        <div class="dest-name">Londa</div>
+        <p class="dest-desc">Gua pemakaman kuno dengan tau-tau dan peti mati leluhur Toraja</p>
+        <span class="dest-tag tag-ritual">Ritual</span><br>
+        <div class="dest-rating">★ Wajib Dikunjungi</div>
+        <button class="dest-btn" onclick="openModal('Londa', 'Gua tebing alam yang dijadikan pemakaman tradisional. Di pintu gua terdapat patung kayu (Tau-Tau) yang dibuat mirip dengan orang yang meninggal.', 'Ritual / Sejarah', 'Rp 15.000', '08:00 - 17:00 WITA')">Selengkapnya</button>
+        <div class="facilities">
+          <div class="facilities-title">Fasilitas</div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Pemandu Lokal <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Sewa Lampu <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-no">✗</span> Spot Malam Hari <span class="fac-q">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card popular reveal delay-3">
+      <div class="popular-badge"><span class="popular-dot"></span> Populer</div>
+      <div class="dest-card-body">
+        <div class="dest-name">Batu Tumonga</div>
+        <p class="dest-desc">Hamparan batu menhir purba dengan pemandangan lembah Toraja yang spektakuler</p>
+        <span class="dest-tag tag-alam">Alam</span><br>
+        <div class="dest-rating">★ Wajib Dikunjungi</div>
+        <button class="dest-btn" onclick="openModal('Batu Tumonga', 'Terletak di lereng Gunung Sesean, menyajikan panorama seluruh kota Rantepao dari ketinggian dan hamparan sawah hijau bertingkat.', 'Alam / Pemandangan', 'Gratis / Parkir Rp 5.000', '24 Jam')">Selengkapnya</button>
+        <div class="facilities">
+          <div class="facilities-title">Fasilitas</div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Spot Foto <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Warung Lokal <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Area Parkir <span class="fac-q">?</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dest-card reveal delay-4">
+      <div class="dest-card-body">
+        <div class="dest-name">Pallawa</div>
+        <p class="dest-desc">Kompleks Tongkonan megah dengan ukiran Pa'tedong yang kaya warna</p>
+        <span class="dest-tag tag-budaya">Budaya</span><br>
+        <div class="dest-rating">★ Wajib Dikunjungi</div>
+        <button class="dest-btn" onclick="openModal('Pallawa', 'Salah satu desa Tongkonan tertua yang memiliki susunan bangunan sangat rapi dan barisan tanduk kerbau terpajang di bagian depan rumah adat.', 'Budaya', 'Rp 15.000', '08:00 - 18:00 WITA')">Selengkapnya</button>
+        <div class="facilities">
+          <div class="facilities-title">Fasilitas</div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Toko Kerajinan <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-ok">✓</span> Pemandu Adat <span class="fac-q">?</span></div>
+          <div class="facility-item"><span class="fac-no">✗</span> Parkir Gratis <span class="fac-q">?</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-wrap reveal">
+  <div class="cta-banner">
+    <div class="cta-text">
+      <div class="cta-title">Saksikan Upacara Rambu Solo' yang Sakral</div>
+      <p class="cta-desc">Dari prosesi penyembelihan tedong (kerbau), tarian Ma'badong yang mengharukan, hingga arak-arakan peti mati — upacara pemakaman Toraja adalah salah satu ritual paling agung di dunia.</p>
+      <button class="btn-primary" onclick="openModal('Jadwal Upacara Rambu Solo', 'Upacara adat Rambu Solo biasanya digelar pada bulan-bulan tertentu saat musim kemarau. Pastikan kamu berpakaian sopan dan mematuhi etika adat.', 'Upacara Sakral', 'Juli - September', 'Kabupaten Tana Toraja & Toraja Utara')"><span>Lihat Jadwal Upacara</span></button>
+    </div>
+    <div class="cta-icon">
+      <img src="images/upacara rambu solo.jpeg" alt="Rambu-Solo" class="Rambu-Solo">
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features-sec">
+  <div class="feature-row reveal">
+    <div class="feature-image"><img src="images/workshop-ukiran.jpeg" alt="Workshop Ukiran" class="feature-img"></div>
+    <div class="feature-content">
+      <div class="feature-tag">Seni & Kerajinan</div>
+      <h3 class="feature-title">Workshop Ukiran Toraja yang Magis</h3>
+      <p class="feature-desc">Pelajari seni ukir Toraja langsung dari pengrajin turun-temurun. Motif Pa'barre Allo, Pa'tedong, dan Pa'manuk Londong mengandung makna filosofis mendalam tentang alam semesta dan leluhur. Bawa pulang karya ukiran asli sebagai kenangan abadi dari Tana Toraja.</p>
+    </div>
+  </div>
+
+  <div class="feature-row reverse reveal">
+    <div class="feature-image"><img src="images/pendakian-gunung.jpg" alt="Pendakian Gunung" class="feature-img"></div>
+    <div class="feature-content">
+      <div class="feature-tag">Alam & Petualangan</div>
+      <h3 class="feature-title">Pendakian Gunung Sesean yang Memukau</h3>
+      <p class="feature-desc">Daki puncak tertinggi Tana Toraja dan saksikan hamparan lembah hijau, ladang padi berundak, dan jejeran Tongkonan dari ketinggian. Matahari terbit di atas Negeri di Atas Awan adalah pemandangan yang akan mengubah hidupmu selamanya.</p>
+    </div>
+  </div>
+
+  <div class="feature-row reveal">
+    <div class="feature-image"><img src="images/kuliner-toraja.webp" alt="Kuliner Toraja" class="feature-img"></div>
+    <div class="feature-content">
+      <div class="feature-tag">Kuliner Khas</div>
+      <h3 class="feature-title">Cita Rasa Autentik Masakan Toraja</h3>
+      <p class="feature-desc">Dari Pa'piong (daging bambu bakar) yang legendaris, Kapurung yang menyegarkan, hingga Dange dari tepung sagu — lidah kamu akan dimanjakan cita rasa masakan leluhur Toraja yang kaya rempah dan dimasak dengan cara tradisional turun-temurun.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial reveal">
+  <div class="testimonial-inner">
+    <div class="quote-marks">❝</div>
+    <p class="testimonial-text">Toraja adalah tanah yang mencuri jiwaku. Setiap sudutnya menyimpan keagungan — dari dinginnya kabut pagi di lembah, megahnya Tongkonan dengan tanduk kerbau berderet, hingga sakralnya upacara Rambu Solo' yang membuatku menangis haru. Aku pasti akan kembali lagi!</p>
+    <div class="testimonial-author">
+      <div class="author-avatar">🧑</div>
+      <div>
+        <div class="author-name">Rante Pasang</div>
+        <div class="author-role">Wisatawan dari Makassar</div>
+      </div>
+    </div>
+    <div class="testimonial-cta">
+      <a href="#" class="btn-primary"><span>Baca Cerita Lainnya</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <span class="stat-num">Destinasi Unggulan</span>
+    <div class="stat-label">Wisata Toraja Terpopuler</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" style="color:var(--toraja-red)">1 Juta+</span>
+    <div class="stat-label">Wisatawan per Tahun</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" style="color:var(--toraja-red)">3.000+ Tahun</span>
+    <div class="stat-label">Sejarah Budaya Toraja</div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq">
+  <h2 class="faq-title reveal">Pertanyaan Seputar Wisata Tana Toraja</h2>
+  <div class="faq-list">
+    <div class="faq-item reveal delay-1">
+      <button class="faq-q" onclick="toggleFaq(this)">Kapan waktu terbaik mengunjungi Tana Toraja? <span class="faq-chevron">∨</span></button>
+      <div class="faq-a">Waktu terbaik adalah Juli–September saat musim kemarau. Periode ini bertepatan dengan banyaknya upacara Rambu Solo' dan Rambu Tuka' yang digelar warga setempat. Hindari Desember–Februari karena curah hujan tinggi di pegunungan.</div>
+    </div>
+    <div class="faq-item reveal delay-2">
+      <button class="faq-q" onclick="toggleFaq(this)">Berapa biaya masuk ke Ke'te Kesu? <span class="faq-chevron">∨</span></button>
+      <div class="faq-a">Tiket masuk Ke'te Kesu berkisar Rp 20.000 per orang. Sangat disarankan menyewa pemandu lokal (Rp 100.000–150.000) agar dapat memahami makna budaya dan sejarah setiap Tongkonan yang ada di sana.</div>
+    </div>
+    <div class="faq-item reveal delay-3">
+      <button class="faq-q" onclick="toggleFaq(this)">Apa kuliner wajib coba di Toraja? <span class="faq-chevron">∨</span></button>
+      <div class="faq-a">Jangan lewatkan Pa'piong (masakan dalam bambu), Kapurung (sayur sagu asam), Dange (kue sagu bakar), dan kopi Toraja yang terkenal di seluruh dunia. Semua bisa ditemukan di Pasar Bolu, Rantepao.</div>
+    </div>
+    <div class="faq-item reveal delay-4">
+      <button class="faq-q" onclick="toggleFaq(this)">Bagaimana cara transportasi paling nyaman ke Toraja? <span class="faq-chevron">∨</span></button>
+      <div class="faq-a">Dari Makassar, kamu bisa naik bus malam (8–9 jam, Rp 150.000–200.000) atau rental mobil. Setelah tiba di Rantepao, sewa ojek atau motor (Rp 80.000–120.000/hari) sangat direkomendasikan untuk menjelajahi antar desa.</div>
+    </div>
+    <div class="faq-item reveal delay-1">
+      <button class="faq-q" onclick="toggleFaq(this)">Apakah wisatawan boleh menyaksikan upacara adat Toraja? <span class="faq-chevron">∨</span></button>
+      <div class="faq-a">Ya, wisatawan sangat disambut untuk menyaksikan upacara Rambu Solo' maupun Rambu Tuka'. Namun wajib berpakaian sopan, membawa sarung, dan mengikuti etika adat setempat. Membawa sumbangan kecil berupa gula atau kopi sebagai tanda hormat juga sangat dianjurkan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="bottom">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><div class="footer-logo-icon">🏛</div>TORAJA</div>
+      <p class="footer-desc">Tana Toraja adalah tanah istimewa yang memadukan kekayaan budaya leluhur, ritual sakral, keindahan alam pegunungan, dan keramahan warganya dalam harmoni yang tak tertandingi.</p>
+      <p class="footer-desc">Destinasi Toraja hadir untuk memandu perjalananmu dengan informasi terlengkap dan terpercaya.</p>
+      <p class="footer-contact">Email: info@destinasitoraja.id</p>
+      <p class="footer-contact">WhatsApp: +62 823 4567 8901</p>
+      <div class="footer-socials">
+        <div class="social-btn">📘</div><div class="social-btn">📷</div>
+        <div class="social-btn">🎬</div><div class="social-btn">🎵</div><div class="social-btn">▶</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Wisata Alam</div>
+      <ul class="footer-links">
+        <li><a href="#">Gunung Sesean</a></li>
+        <li><a href="#">Danau Siruntu</a></li>
+        <li><a href="#">Air Terjun Sarambu</a></li>
+        <li><a href="#">Batu Tumonga</a></li>
+        <li><a href="#">Lembah Sa'dan</a></li>
+        <li><a href="#">Bukit Manga'</a></li>
+        <li><a href="#">Hutan Pinus Lolai</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Wisata Budaya</div>
+      <ul class="footer-links">
+        <li><a href="#">Ke'te Kesu</a></li>
+        <li><a href="#">Pallawa</a></li>
+        <li><a href="#">Museum Ne'Gandeng</a></li>
+        <li><a href="#">Kampung Bori</a></li>
+        <li><a href="#">Sangalla</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Kuliner Khas</div>
+      <ul class="footer-links">
+        <li><a href="#">Pa'piong</a></li>
+        <li><a href="#">Kapurung</a></li>
+        <li><a href="#">Dange</a></li>
+        <li><a href="#">Kopi Toraja</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Penginapan</div>
+      <ul class="footer-links">
+        <li><a href="#">Hotel di Rantepao</a></li>
+        <li><a href="#">Homestay Toraja</a></li>
+        <li><a href="#">Tongkonan Cottage</a></li>
+        <li><a href="#">Guest House Lokal</a></li>
+        <li><a href="#">Penginapan Desa</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Transportasi</div>
+      <ul class="footer-links">
+        <li><a href="#">Sewa Motor</a></li>
+        <li><a href="#">Sewa Mobil</a></li>
+        <li><a href="#">Bus Makassar–Toraja</a></li>
+        <li><a href="#">Ojek Wisata</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Situs & Makam</div>
+      <ul class="footer-links">
+        <li><a href="#">Londa</a></li>
+        <li><a href="#">Lemo</a></li>
+        <li><a href="#">Kambira</a></li>
+        <li><a href="#">Tilanga</a></li>
+        <li><a href="#">Suaya</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Upacara Adat</div>
+      <ul class="footer-links">
+        <li><a href="#">Rambu Solo'</a></li>
+        <li><a href="#">Rambu Tuka'</a></li>
+        <li><a href="#">Ma'nene</a></li>
+        <li><a href="#">Ma'badong</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Belanja</div>
+      <ul class="footer-links">
+        <li><a href="#">Pasar Bolu Rantepao</a></li>
+        <li><a href="#">Kerajinan Ukiran</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-col-title">Informasi</div>
+      <ul class="footer-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Kontak</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Panduan Wisata</div>
+      <ul class="footer-links">
+        <li><a href="#">Tips Hemat di Toraja</a></li>
+        <li><a href="#">Itinerary 3 Hari</a></li>
+        <li><a href="#">Itinerary 5 Hari</a></li>
+        <li><a href="#">Wisata Keluarga</a></li>
+        <li><a href="#">Wisata Fotografi</a></li>
+      </ul>
+      <div class="footer-col-title" style="margin-top:1.5rem">Media Sosial</div>
+      <ul class="footer-links">
+        <li><a href="#">Instagram @DestToraja</a></li>
+        <li><a href="#">YouTube Channel</a></li>
+        <li><a href="#">TikTok @DestToraja</a></li>
+        <li><a href="#">Facebook Page</a></li>
+        <li><a href="#">Twitter/X</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">Copyright © 2026 Destinasi Toraja</span>
+    <span class="footer-credit">Powered by Studentday Web Design</span>
+  </div>
+</footer>
+
+<!-- MODAL POP UP -->
+<div class="modal-overlay" id="customModal" onclick="closeModalOnOverlay(event)">
+  <div class="modal-container">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-body">
+      <span class="modal-tag" id="mTag">Kategori</span>
+      <h3 class="modal-title" id="mTitle">Nama Destinasi</h3>
+      <p class="modal-desc" id="mDesc">Deskripsi ringkas mengenai tempat destinasi wisata ini...</p>
+      <ul class="modal-info-list">
+        <li><span>Estimasi Tiket:</span> <strong id="mTicket">Rp -</strong></li>
+        <li><span>Jam Operasional:</span> <strong id="mHours">-</strong></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- TOMBOL TOGGLE AUTO SCROLL -->
+<div class="scroll-toggle-container">
+  <button id="toggleScrollBtn" class="scroll-toggle-btn" onclick="toggleAutoScroll()" title="Matikan Auto Scroll">⏸</button>
+</div>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(btn) {
+    btn.parentElement.classList.toggle('open');
+  }
+
+  // Animasi Scroll Menggunakan Intersection Observer
+  const revealElements = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  revealElements.forEach(el => observer.observe(el));
+
+  // Modal Pop Up Handler
+  function openModal(title, desc, tag, ticket, hours) {
+    document.getElementById('mTitle').innerText = title;
+    document.getElementById('mDesc').innerText = desc;
+    document.getElementById('mTag').innerText = tag;
+    document.getElementById('mTicket').innerText = ticket;
+    document.getElementById('mHours').innerText = hours;
+    
+    document.getElementById('customModal').classList.add('active');
+    document.body.style.overflow = 'hidden'; 
+  }
+
+  function closeModal() {
+    document.getElementById('customModal').classList.remove('active');
+    document.body.style.overflow = 'auto'; 
+  }
+
+  function closeModalOnOverlay(e) {
+    if (e.target.id === 'customModal') {
+      closeModal();
+    }
+  }
+
+  // ==========================================
+  // AUTO SCROLL OTOMATIS (Play & Pause)
+  // ==========================================
+  let scrollSpeed = 1; 
+  let isScrolling = true;
+  let userPaused = false;
+  let scrollTimeout = null;
+
+  function autoScroll() {
+    if (userPaused) return; // Jika tombol di-pause, abaikan fungsi ini
+
+    if (isScrolling) {
+      window.scrollBy(0, scrollSpeed);
+      
+      // Deteksi jika sudah mentok bawah
+      if (window.innerHeight + Math.ceil(window.scrollY) >= document.body.offsetHeight) {
+        scrollSpeed = -1; // Balik arah ke atas
+        isScrolling = false;
+        scrollTimeout = setTimeout(() => { 
+          isScrolling = true; 
+          if (!userPaused) requestAnimationFrame(autoScroll); 
+        }, 2000); // Jeda 2 detik sebelum naik
+        return;
+      }
+      
+      // Deteksi jika sudah mentok atas
+      if (window.scrollY <= 0) {
+        scrollSpeed = 1; // Balik arah ke bawah
+        isScrolling = false;
+        scrollTimeout = setTimeout(() => { 
+          isScrolling = true; 
+          if (!userPaused) requestAnimationFrame(autoScroll); 
+        }, 2000); // Jeda 2 detik sebelum turun lagi
+        return;
+      }
+    }
+    
+    // Melanjutkan loop animasi
+    requestAnimationFrame(autoScroll);
+  }
+
+  // Fungsi untuk Tombol Play/Pause
+  function toggleAutoScroll() {
+    userPaused = !userPaused; // Ubah status (pause -> play atau sebaliknya)
+    const btn = document.getElementById('toggleScrollBtn');
+    
+    if (userPaused) {
+      btn.innerHTML = '▶'; 
+      btn.title = "Jalankan Auto Scroll";
+      btn.style.background = "var(--toraja-red)";
+      btn.style.color = "var(--toraja-cream)";
+      btn.style.borderColor = "var(--toraja-red)";
+      clearTimeout(scrollTimeout); // Hapus antrean jeda jika sedang dalam masa tunggu mentok
+    } else {
+      btn.innerHTML = '⏸'; 
+      btn.title = "Matikan Auto Scroll";
+      btn.style.background = "var(--toraja-brown)";
+      btn.style.color = "var(--toraja-amber)";
+      btn.style.borderColor = "var(--toraja-gold)";
+      requestAnimationFrame(autoScroll); // Jalankan ulang
+    }
+  }
+
+  // Memulai fungsi auto-scroll 1 detik setelah halaman dimuat
+  setTimeout(() => {
+    requestAnimationFrame(autoScroll);
+  }, 1000);
+
+</script>
+</body>
+</html>
